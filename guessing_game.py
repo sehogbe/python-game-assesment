@@ -6,6 +6,8 @@ class GuessingGame:
     def __init__(self, root):
         self.root = root
         self.root.title("Number Guessing Game")
+        self.root.configure(bg="#f0f0f0")
+
         self.secret_number = random.randint(1, 20)
         self.guess_count = 0
 
@@ -19,11 +21,11 @@ class GuessingGame:
         self.result_label.pack(pady=10)
 
         self.button = tk.Button(
-            root, text="Submit Guess", command=self.check_guess)
+            root, text="Submit Guess", bg="#4CAF50", fg="white", command=self.check_guess)
         self.button.pack(pady=5)
 
         self.reset_button = tk.Button(
-            root, text="Reset Game", command=self.reset_game)
+            root, text="Reset Game", bg="#2196F3", fg="white", command=self.reset_game)
         self.reset_button.pack(pady=5)
 
     def check_guess(self):
